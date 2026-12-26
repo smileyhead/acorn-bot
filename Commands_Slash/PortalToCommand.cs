@@ -67,14 +67,14 @@ namespace Acorn.Commands_Slash
             me = await context.Guild!.GetMemberAsync(1335008063589191721);
 #endif
 
-            if (!destinationChannel.PermissionsFor(me).HasPermission(DiscordPermission.SendMessages))
+            if (!destinationChannel.GetPermissionsForMemberAsync(me).Result.Contains(DiscordPermission.SendMessages))
             {
                 await context.RespondAsync(
                     $"<a:BlackHole:1556347101183737997> One-way portal to <#{channelId}>\n-# This portal leads to a channel I don't have message-sending permissions in.");
                 return;
             }
 
-            if (!destinationChannel.PermissionsFor(context.Member!).HasPermission(DiscordPermission.SendMessages))
+            if (!destinationChannel.GetPermissionsForMemberAsync(context.Member!).Result.Contains(DiscordPermission.SendMessages))
             {
                 await context.RespondAsync(
                     $"<a:BlackHole:1556347101183737997> One-way portal to <#{channelId}>\n-# Sorry, but this portal leads to a channel you don't have message-sending permissions in, so I refrained from sending one as an anti-spam measure.");
